@@ -31,7 +31,7 @@ h2{font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(3px)}
 label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 input[type=text]{width:100%;font:16px Montserrat,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink)}
-.pick{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:16px;border-radius:999px;border:0;background:var(--lime);color:#111;font:800 18px Montserrat,sans-serif;cursor:pointer;box-shadow:0 0 26px -4px var(--lime)}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:0;border-radius:999px;border:0;background:var(--lime);color:#111;font:800 18px Montserrat,sans-serif;cursor:pointer;box-shadow:0 0 26px -4px var(--lime)}
 .pick:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pick[aria-disabled=true]{opacity:.6;pointer-events:none}
 #file{position:absolute;width:1px;height:1px;opacity:0}
@@ -56,11 +56,9 @@ input[type=text]{width:100%;font:16px Montserrat,sans-serif;padding:12px 14px;bo
   </header>
 
   <h2>Partilha as tuas fotos</h2>
-  <p class="lead">Este ano não temos fotógrafo: <b>o fotógrafo és tu!</b><br>Envia as fotos e vídeos que fores tirando ao longo da noite.</p>
+  <p class="lead"><b>Este ano o fotógrafo és tu!</b><br>Envia as fotos e vídeos que fores tirando ao longo da noite.</p>
 
   <div class="panel">
-    <label for="nome">O teu nome (opcional)</label>
-    <input type="text" id="nome" autocomplete="name" placeholder="Ex.: Ana Figueiredo">
     <label class="pick" for="file" id="pickBtn" role="button" tabindex="0">📸 Escolher fotos</label>
     <input type="file" id="file" accept="image/*,video/*" multiple>
     <p class="note">Podes escolher várias de uma vez. Vídeos até 25&nbsp;MB.</p>
@@ -76,8 +74,6 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLQa2Hf_DvkFCDQ37-r
 const MAX_SIDE = 2400, MAX_VIDEO = 25 * 1024 * 1024;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-try{ $("nome").value = localStorage.getItem("fotos-nome") || ""; }catch(e){}
-$("nome").addEventListener("input", ()=>{ try{ localStorage.setItem("fotos-nome", $("nome").value.trim()); }catch(e){} });
 $("pickBtn").addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("file").click(); } });
 
 function fitTitle(){
@@ -123,7 +119,7 @@ async function send(file, nome){
 $("file").addEventListener("change", async e=>{
   const files = [...e.target.files]; e.target.value = "";
   if(!files.length) return;
-  const nome = $("nome").value.trim();
+  const nome = "";
   const list = $("list"), status = $("status"), pick = $("pickBtn");
   pick.setAttribute("aria-disabled","true");
   status.className = "status"; $("bar").hidden = false;
