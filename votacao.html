@@ -7,37 +7,53 @@
 <title>Karaoke Battle · Votação</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=League+Spartan:wght@900&family=Yellowtail&display=swap">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#121614;color:#f4f6f1;font-family:Montserrat,system-ui,sans-serif}
-body{position:relative}
+*{box-sizing:border-box;min-width:0}
+:root{--u:min(1vw,1.7778vh)}
+html,body{margin:0;background:#121614;color:#f4f6f1;font-family:Montserrat,system-ui,sans-serif}
+body{position:relative;min-height:100vh;min-height:100dvh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;
  background:
   radial-gradient(120% 60% at 15% 0%,rgba(40,120,60,.55),transparent 60%),
   radial-gradient(110% 55% at 85% 100%,rgba(150,30,35,.6),transparent 60%),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='122' height='70.75' viewBox='0 0 244 141.5'%3E%3Cg fill='%23000' fill-opacity='.6'%3E%3Crect width='244' height='5.5'/%3E%3Crect y='70.75' width='244' height='5.5'/%3E%3Crect y='5.5' width='5' height='65.25'/%3E%3Crect x='122' y='76.25' width='5' height='65.25'/%3E%3C/g%3E%3C/svg%3E") 0 0/122px 70.75px repeat,
   linear-gradient(#1b211d,#171a18)}
-.fit{position:fixed;inset:0;display:grid;place-items:center}
-.stage{width:1920px;height:1080px;padding:48px 72px 44px;display:flex;flex-direction:column;transform-origin:center}
-header{display:flex;align-items:center;justify-content:space-between;height:150px}
-.brand{text-align:center;width:300px}
-.brand h1{display:inline-block;margin:0;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:40px;line-height:.92;text-transform:uppercase;text-shadow:0 0 8px #fff,0 0 22px rgba(255,255,255,.5)}
+.stage{min-height:100vh;min-height:100dvh;padding:calc(var(--u)*2.500) calc(var(--u)*3.750) calc(var(--u)*2.292);display:flex;flex-direction:column;max-width:calc(var(--u)*100);margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.250)}
+.brand{text-align:center;flex:none;width:calc(var(--u)*15.625)}
+.brand h1{display:inline-block;margin:0;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:calc(var(--u)*2.083);line-height:.92;text-transform:uppercase;text-shadow:0 0 8px #fff,0 0 22px rgba(255,255,255,.5)}
 .brand h1 span{display:block;width:max-content;margin:0 auto}
-.brand .script{font-family:Yellowtail,cursive;color:#b5f23d;font-size:60px;line-height:1;margin-top:-22px;transform:rotate(-4deg);text-shadow:0 0 8px #b5f23d,0 0 26px rgba(181,242,61,.7)}
-.title{text-align:center}
-.title h2{margin:0;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:88px;line-height:1;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 10px #fff,0 0 34px rgba(255,255,255,.45)}
-.title p{margin:10px 0 0;font-size:34px;font-weight:700;color:#f6c94d;text-shadow:0 0 14px rgba(246,201,77,.55)}
-.logo{width:300px;height:auto}
-.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,1fr);gap:20px 40px;margin-top:34px}
-.card{display:flex;align-items:center;gap:30px;padding:0 30px;border-radius:26px;background:rgba(10,14,12,.72);border:2px solid var(--c);box-shadow:0 0 28px -8px var(--c),inset 0 0 22px -12px var(--c)}
-.n{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:56px;color:var(--c);border:4px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 14px var(--c);text-shadow:0 0 12px var(--c)}
-.t{min-width:0;display:flex;flex-direction:column}
-.t b{font-size:44px;line-height:1.08;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t .a{font-size:28px;color:#d6ddd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.t .m{font-size:22px;font-weight:700;color:var(--c);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.brand .script{font-family:Yellowtail,cursive;color:#b5f23d;font-size:calc(var(--u)*3.125);line-height:1;margin-top:-.37em;transform:rotate(-4deg);text-shadow:0 0 8px #b5f23d,0 0 26px rgba(181,242,61,.7)}
+.title{text-align:center;flex:1}
+.title h2{margin:0;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:calc(var(--u)*4.583);line-height:1;text-transform:uppercase;text-wrap:balance;text-shadow:0 0 10px #fff,0 0 34px rgba(255,255,255,.45)}
+.title p{margin:.3em 0 0;font-size:calc(var(--u)*1.771);font-weight:700;color:#f6c94d;text-shadow:0 0 14px rgba(246,201,77,.55)}
+.logo{flex:none;width:calc(var(--u)*15.625);height:auto}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,1fr);gap:calc(var(--u)*1.042) calc(var(--u)*2.083);margin-top:calc(var(--u)*1.771)}
+.card{display:flex;align-items:center;gap:calc(var(--u)*1.562);padding:calc(var(--u)*0.521) calc(var(--u)*1.562);border-radius:calc(var(--u)*1.354);background:rgba(10,14,12,.72);border:2px solid var(--c);box-shadow:0 0 28px -8px var(--c),inset 0 0 22px -12px var(--c)}
+.n{flex:none;width:calc(var(--u)*5.417);height:calc(var(--u)*5.417);border-radius:50%;display:grid;place-items:center;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:calc(var(--u)*2.917);color:var(--c);border:max(2px,calc(var(--u)*0.208)) solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 14px var(--c);text-shadow:0 0 12px var(--c)}
+.t{display:flex;flex-direction:column}
+.t b{font-size:calc(var(--u)*2.292);line-height:1.08;font-weight:800}
+.t .a{font-size:calc(var(--u)*1.458);color:#d6ddd2;margin-top:2px}
+.t .m{font-size:calc(var(--u)*1.146);font-weight:700;color:var(--c);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+/* Ecrãs estreitos ou ao alto (telemóvel, tablet): uma coluna, com scroll */
+@media (max-width:900px),(orientation:portrait){
+  :root{--u:min(1.6vw + 6px,14px)}
+  .stage{max-width:720px;padding:20px 16px 32px}
+  header{flex-wrap:wrap;justify-content:space-between}
+  .title{order:3;flex-basis:100%;margin-top:14px}
+  .brand{width:auto}
+  .brand h1{font-size:18px}.brand .script{font-size:28px}
+  .logo{width:120px}
+  .title h2{font-size:clamp(34px,10vw,56px)}
+  .title p{font-size:clamp(17px,4.4vw,22px)}
+  .grid{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;gap:12px;margin-top:20px}
+  .card{gap:14px;padding:14px 16px;border-radius:18px}
+  .n{width:58px;height:58px;font-size:30px;border-width:3px}
+  .t b{font-size:20px}.t .a{font-size:15px}.t .m{font-size:12px}
+}
 </style>
 </head>
 <body>
-<div class="fit"><div class="stage" id="stage">
+<div class="stage" id="stage">
   <header>
     <div class="brand"><h1><span id="xm">Christmas</span><span id="dn">Dinner</span></h1><div class="script">party</div></div>
     <div class="title"><h2>Karaoke Battle</h2><p>Vota na mesa com a melhor atuação!</p></div>
@@ -55,18 +71,17 @@ header{display:flex;align-items:center;justify-content:space-between;height:150p
       <div class="card" style="--c:#b5f23d"><span class="n">09</span><div class="t"><b>Casa</b><span class="a">D.A.M.A ft. Buba Espinho</span><span class="m">Mesa Folk / Acústico</span></div></div>
       <div class="card" style="--c:#ff5d6c"><span class="n">10</span><div class="t"><b>Baile de Verão</b><span class="a">José Malhoa</span><span class="m">Mesa Música Popular Portuguesa / Pimba</span></div></div>
   </div>
-</div></div>
+</div>
 <script>
 {
 const st = document.getElementById("stage");
-function fit(){ const k = Math.min(innerWidth/1920, innerHeight/1080); st.style.transform = "scale(" + k + ")"; }
 function fitTitle(){
   const xm = document.getElementById("xm"), dn = document.getElementById("dn"); dn.style.fontSize = "";
   const r = xm.offsetWidth / dn.offsetWidth;
   if(isFinite(r) && r > 0) dn.style.fontSize = (parseFloat(getComputedStyle(dn).fontSize) * r).toFixed(2) + "px";
 }
-fit(); fitTitle();
-addEventListener("resize", fit);
+fitTitle();
+addEventListener("resize", fitTitle);
 try{ document.fonts.ready.then(fitTitle); }catch(e){}
 }
 </script>
