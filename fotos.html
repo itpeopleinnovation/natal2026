@@ -28,6 +28,11 @@ h1 span{display:block;width:max-content;margin:0 auto;white-space:nowrap;line-he
 h2{font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:clamp(30px,9vw,40px);line-height:1.05;margin:8px 0 10px;text-align:center;text-wrap:balance;text-shadow:0 0 8px rgba(255,255,255,.5)}
 .lead{color:var(--dim);text-align:center;margin:0 0 22px}
 .lead b{color:var(--ink)}
+.how{margin:0 0 18px}
+.how h3{margin:0 0 10px;font-size:17px;text-align:center}
+.how ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);font-size:15px;font-weight:600}
+.how li span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:2px solid var(--lime);box-shadow:0 0 10px var(--lime)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(3px)}
 label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 input[type=text]{width:100%;font:16px Montserrat,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink)}
@@ -37,6 +42,7 @@ input[type=text]{width:100%;font:16px Montserrat,sans-serif;padding:12px 14px;bo
 #file{position:absolute;width:1px;height:1px;opacity:0}
 .note{font-size:13px;color:var(--dim);text-align:center;margin:10px 0 0}
 .status{margin:18px 0 0;text-align:center;font-weight:700;min-height:1.5em}
+.status:empty,.list:empty{display:none}
 .status.ok{color:var(--lime)}
 .list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
 .list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--line);font-size:14px}
@@ -57,6 +63,15 @@ input[type=text]{width:100%;font:16px Montserrat,sans-serif;padding:12px 14px;bo
 
   <h2>Partilha as tuas fotos</h2>
   <p class="lead"><b>Este ano o fotógrafo és tu!</b><br>Envia as fotos e vídeos que fores tirando ao longo da noite.</p>
+
+  <section class="how" aria-labelledby="howT">
+    <h3 id="howT">Como funciona?</h3>
+    <ol>
+      <li><span aria-hidden="true">📱</span>Lê o QR Code.</li>
+      <li><span aria-hidden="true">📸</span>Seleciona as fotografias que queres partilhar.</li>
+      <li><span aria-hidden="true">✨</span>Faz o upload e partilha os melhores momentos!</li>
+    </ol>
+  </section>
 
   <div class="panel">
     <label class="pick" for="file" id="pickBtn" role="button" tabindex="0">📸 Escolher fotos</label>
