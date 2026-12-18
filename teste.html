@@ -37,6 +37,12 @@ button:disabled{opacity:.5;cursor:default}
   </div>
   <div class="bar"><i id="bar"></i></div>
   <div id="out"></div>
+
+  <h1 style="margin-top:34px">Teste de escolhas</h1>
+  <p>Simula <b>5 mesas a escolher a música ao mesmo tempo</b> (Mesas 1 a 5) e, ao mesmo tempo, uma segunda pessoa da Mesa 1 a tentar escolher outra música. No fim confirma o que ficou escrito na folha.</p>
+  <p style="color:#ff5d6c;font-weight:700">Atenção: este teste escreve escolhas a sério na folha e bloqueia as Mesas 1 a 5. Depois do teste é preciso limpar as colunas Música, Cantor e Atualizado no separador "Musicas". Não o faças durante o jantar.</p>
+  <div class="row"><button id="wbtn" class="main">Testar 5 mesas</button></div>
+  <div id="wout"></div>
 </div>
 <script>
 {
@@ -95,6 +101,41 @@ async function run(n){
   btns.forEach(b=>b.disabled = false);
 }
 btns.forEach(b=>b.addEventListener("click", ()=>run(+b.dataset.n)));
+const MESAS = [{"estilo": "Pop", "songs": [["Taylor Swift", "Shake It Off"], ["Carlão", "Assobia para o Lado"]]}, {"estilo": "Rock", "songs": [["Imagine Dragons", "Believer"], ["Xutos & Pontapés", "À Minha Maneira"]]}, {"estilo": "Dance / Eletrónica", "songs": [["Karetus, Sebastião Antunes & Quadrilha", "Burra"], ["Blaya", "Faz Gostoso"]]}, {"estilo": "Hip-Hop", "songs": [["Macklemore & Ryan Lewis", "Can’t Hold Us"], ["Boss AC", "Sexta-feira (Emprego Bom Já)"]]}, {"estilo": "Disco / Funk", "songs": [["Mark Ronson ft. Bruno Mars", "Uptown Funk"], ["Justin Timberlake", "Can't Stop the Feeling!"]]}];
+const post = async body => {
+  const t0 = performance.now();
+  try{
+    const r = await fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)});
+    return {j: await r.json(), ms: performance.now() - t0};
+  }catch(e){ return {j:null, ms: performance.now() - t0, err:String(e)}; }
+};
+const E = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+document.getElementById("wbtn").addEventListener("click", async e=>{
+  const btn = e.currentTarget, wout = document.getElementById("wout");
+  btn.disabled = true;
+  wout.innerHTML = `<div class="res"><h2>A enviar 6 escolhas ao mesmo tempo…</h2></div>`;
+  const reqs = MESAS.map((m,i)=>({label:`Mesa ${i+1} · ${m.estilo}`, want:m.songs[0][1], body:{mesa:i+1, estilo:m.estilo, musica:m.songs[0][1], cantor:m.songs[0][0]}}));
+  reqs.push({label:`Mesa 1 · 2.ª pessoa`, want:MESAS[0].songs[1][1], dup:true, body:{mesa:1, estilo:MESAS[0].estilo, musica:MESAS[0].songs[1][1], cantor:MESAS[0].songs[1][0]}});
+  const res = await Promise.all(reqs.map(r=>post(r.body)));
+  await new Promise(r=>setTimeout(r, 1500));
+  let sheet = {};
+  try{ const g = await fetch(SCRIPT_URL + "?t=" + Date.now(), {cache:"no-store"}); (await g.json()).escolhas.forEach(x=>{ sheet[+x.mesa] = x.musica; }); }catch(err){}
+  const rows = reqs.map((r,i)=>{
+    const x = res[i], j = x.j;
+    const st = !j ? `<b class="bad">Falhou (${E(x.err||"sem resposta")})</b>` : j.ok ? `<b class="ok">Gravada</b>` : j.locked ? `<b>Recusada: já tinha "${E(j.musica)}"</b>` : `<b class="bad">Recusada</b>`;
+    return `<span>${E(r.label)} → ${E(r.want)} <small>(${fmt(x.ms)})</small></span>${st}`;
+  }).join("");
+  const firstOk = res.filter((x,i)=>i===0||i===5).filter(x=>x.j&&x.j.ok).length;
+  const allFive = [1,2,3,4,5].every(n=>sheet[n]);
+  const okAll = allFive && firstOk === 1;
+  wout.innerHTML = `<div class="res"><h2>Resultado</h2><div class="kv">${rows}</div>
+    <h2 style="margin-top:14px">O que ficou na folha</h2>
+    <div class="kv">${[1,2,3,4,5].map(n=>`<span>Mesa ${n}</span><b class="${sheet[n]?"ok":"bad"}">${E(sheet[n]||"vazio")}</b>`).join("")}</div>
+    <div class="verdict ${okAll?"ok":"bad"}">${okAll ? "✓ As 5 mesas ficaram gravadas e a Mesa 1 só aceitou uma escolha." : "⚠ Alguma escolha não ficou gravada como esperado."}</div>
+    <p style="margin-top:10px">Agora limpa as colunas Música, Cantor e Atualizado das Mesas 1 a 5 no separador "Musicas" (ou pede-me para limpar).</p></div>`;
+  btn.disabled = false;
+});
+
 }
 </script>
 </body>
