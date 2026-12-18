@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Teste de carga</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#121614;color:#f4f6f1;font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:26px;margin:0 0 6px}
+p{color:#b9c2b6;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #b5f23d;background:transparent;color:#b5f23d;font:700 15px system-ui,sans-serif;cursor:pointer}
+button.main{background:#b5f23d;color:#111}
+button:disabled{opacity:.5;cursor:default}
+.res{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:14px}
+.res h2{font-size:17px;margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.kv b{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#b5f23d}.bad{color:#ff5d6c}
+.verdict{font-weight:800;font-size:18px;margin-top:10px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:#b5f23d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Teste de carga</h1>
+  <p>Simula várias pessoas a ler o QR da entrada ao mesmo tempo. Cada "pessoa" abre a página e pede a lista de nomes e escolhas à folha Google. O teste só lê: não escreve nada na folha nem escolhe músicas.</p>
+  <div class="row">
+    <button class="main" data-n="30">30 pessoas</button>
+    <button data-n="60">60 pessoas</button>
+    <button data-n="108">108 pessoas</button>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="out"></div>
+</div>
+<script>
+{
+const PAGE = new URL("./", location.href).href;
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLQa2Hf_DvkFCDQ37-r97QhqGUDh5z5mA2tb4ejKp-ClIwFK-ZaGn76pKuxsGSB8wu/exec";
+const out = document.getElementById("out"), bar = document.getElementById("bar");
+const btns = [...document.querySelectorAll("button[data-n]")];
+
+async function timed(url, check){
+  const t0 = performance.now();
+  try{
+    const r = await fetch(url, {cache:"no-store"});
+    const body = await r.text();
+    const ok = r.ok && check(body);
+    return {ok, ms: performance.now() - t0, body};
+  }catch(e){ return {ok:false, ms: performance.now() - t0, err:String(e)}; }
+}
+const pct = (a, p) => { if(!a.length) return 0; const s = [...a].sort((x,y)=>x-y); return s[Math.min(s.length-1, Math.floor(p*(s.length-1)))]; };
+const fmt = ms => (ms/1000).toFixed(2).replace(".", ",") + " s";
+
+async function person(i){
+  const page = await timed(PAGE + "?t=" + Date.now() + "-" + i, b => b.includes("TABLES"));
+  const data = await timed(SCRIPT_URL + "?t=" + Date.now() + "-" + i, b => { try{ const j = JSON.parse(b); return j.ok === true; }catch(e){ return false; } });
+  let pessoas = 0; try{ pessoas = (JSON.parse(data.body).pessoas || []).length; }catch(e){}
+  return {page, data, pessoas, total: page.ms + data.ms};
+}
+
+async function run(n){
+  btns.forEach(b=>b.disabled = true);
+  out.innerHTML = `<div class="res"><h2>A simular ${n} pessoas ao mesmo tempo…</h2></div>`;
+  let done = 0; bar.style.width = "0";
+  const t0 = performance.now();
+  const res = await Promise.all(Array.from({length:n}, (_, i) => person(i).then(r => { done++; bar.style.width = (done/n*100) + "%"; return r; })));
+  const wall = performance.now() - t0;
+  const pOk = res.filter(r=>r.page.ok).length, dOk = res.filter(r=>r.data.ok).length;
+  const allOk = res.filter(r=>r.page.ok && r.data.ok);
+  const tot = allOk.map(r=>r.total), dms = res.filter(r=>r.data.ok).map(r=>r.data.ms);
+  const pessoas = Math.max(0, ...res.map(r=>r.pessoas));
+  const good = allOk.length === n && pct(tot, .95) < 8000;
+  const errs = res.filter(r=>!r.data.ok).slice(0,3).map(r=>r.data.err || (r.data.body||"").slice(0,120));
+  out.innerHTML = `<div class="res">
+    <h2>${n} pessoas ao mesmo tempo</h2>
+    <div class="kv">
+      <span>Página aberta (GitHub)</span><b class="${pOk===n?"ok":"bad"}">${pOk} de ${n}</b>
+      <span>Nomes recebidos (folha Google)</span><b class="${dOk===n?"ok":"bad"}">${dOk} de ${n}</b>
+      <span>Pessoas na lista</span><b>${pessoas}</b>
+      <span>Tempo típico por pessoa</span><b>${fmt(pct(tot,.5))}</b>
+      <span>Os 5% mais lentos</span><b>${fmt(pct(tot,.95))}</b>
+      <span>Mais lento</span><b>${fmt(Math.max(0,...tot))}</b>
+      <span>Só a folha Google (típico)</span><b>${fmt(pct(dms,.5))}</b>
+      <span>Teste completo</span><b>${fmt(wall)}</b>
+    </div>
+    <div class="verdict ${good?"ok":"bad"}">${good ? "✓ Aguenta bem." : "⚠ Houve pedidos que falharam ou demoraram muito."}</div>
+    ${errs.length ? `<p style="margin-top:8px;font-size:13px">Exemplo de erro: ${errs.map(e=>String(e).replace(/[&<>]/g,"")).join(" | ")}</p>` : ""}
+  </div>`;
+  btns.forEach(b=>b.disabled = false);
+}
+btns.forEach(b=>b.addEventListener("click", ()=>run(+b.dataset.n)));
+}
+</script>
+</body>
+</html>
