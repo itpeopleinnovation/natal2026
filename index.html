@@ -74,7 +74,7 @@ input[type=search],input[type=url]{width:100%;font:16px Montserrat,sans-serif;pa
 .tNum{font-weight:800;font-size:15px;letter-spacing:.04em;color:var(--dim);text-transform:uppercase}
 .tStyle{font-family:Pacifico,cursive;font-size:clamp(36px,11vw,52px);line-height:1.15;margin:2px 0 6px;color:var(--c);text-shadow:0 0 6px var(--c),0 0 24px var(--c)}
 .tHead p{margin:0;color:var(--dim)}
-.tHead p.p2{margin-top:10px}
+.tHead p.p1{margin-top:16px}.tHead p.p2{margin-top:10px}.tHead .surp{color:#fff}
 .reveal{font-weight:800;font-size:19px;color:#fff;margin:18px 0 8px;text-shadow:0 0 10px rgba(255,255,255,.45)}
 .songs{display:grid;gap:12px;margin:16px 0}
 .song{position:relative;border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 14px 62px;background:var(--card);transition:border-color .2s,box-shadow .2s}
@@ -317,9 +317,8 @@ function drawTable(n, msg){
    <div class="tHead">
      <div class="tNum">Mesa</div>
      <div class="tStyle">${esc(t.style)}</div>
-     <div class="reveal">Surpresa!</div>
-     <p>Hoje vamos pôr o vosso talento musical à prova numa sessão de karaoke que promete ficar na memória pelas melhores (ou pelas piores) razões.</p>
-     <p class="p2">Se têm muito, pouco ou rigorosamente nenhum talento, serão os restantes ITPeoplelianos a decidir. Mas calma: cantar bem é opcional. <b>Dar espetáculo é obrigatório!</b></p>
+     <p class="p1"><b class="surp">Surpresa!</b> Hoje vamos pôr o vosso talento musical à prova numa sessão de karaoke que promete ficar na memória pelas melhores (ou pelas piores) razões.</p>
+     <p class="p2">Se têm muito, pouco ou rigorosamente nenhum talento, serão os restantes ITPeoplelianos a decidir. Mas calma: cantar bem é opcional. Dar espetáculo é obrigatório!</p>
    </div>
    <div class="howBtn"><button class="btn" id="howOpen">Como funciona?</button></div>
    ${locked ? `<div class="chosen"><span>A música da vossa mesa</span><b>${esc(t.songs[pick][1])}</b><span>${esc(t.songs[pick][0])}</span></div>` : ""}
