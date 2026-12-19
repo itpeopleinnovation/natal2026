@@ -5,17 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Christmas Dinner Party</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=League+Spartan:wght@900&family=Yellowtail&family=Pacifico&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=League+Spartan:wght@900&family=Yellowtail&display=swap">
 <style>
-/*
-VOICE: festa de empresa à noite — brincalhona, néon, legível com um copo na mão.
-IDEA: a parede de tijolo do convite com letreiros néon; a lista de mesas é um quadro de letreiros.
-PICTURE: 10 cartões de mesa com estilo musical e nomes; a surpresa só na página da mesa.
-COLOUR and TYPE: tijolo escuro, verde-lima néon, coral-vermelho, dourado; Montserrat 800 + Pacifico + Kalam.
-LAYOUT: uma coluna móvel, rotas por #mesa-N e #qr, rodapé com data/local.
-*/
-:root{color-scheme:dark;--bg:#121614;--ink:#f4f6f1;--dim:#b9c2b6;--lime:#b5f23d;--coral:#ff5d6c;--gold:#f6c94d;--ice:#e9fbff;--card:rgba(10,14,12,.72);--line:rgba(255,255,255,.12)}
+:root{color-scheme:dark;--bg:#121614;--ink:#f4f6f1;--dim:#b9c2b6;--lime:#b5f23d;--coral:#ff5d6c;--gold:#f6c94d;--card:rgba(10,14,12,.72);--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh;position:relative}
@@ -25,525 +17,62 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;
   radial-gradient(110% 55% at 85% 100%,rgba(150,30,35,.6),transparent 60%),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='122' height='70.75' viewBox='0 0 244 141.5'%3E%3Cg fill='%23000' fill-opacity='.6'%3E%3Crect width='244' height='5.5'/%3E%3Crect y='70.75' width='244' height='5.5'/%3E%3Crect y='5.5' width='5' height='65.25'/%3E%3Crect x='122' y='76.25' width='5' height='65.25'/%3E%3C/g%3E%3C/svg%3E") 0 0/122px 70.75px repeat,
   linear-gradient(#1b211d,#171a18)}
-a{color:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:20px 18px 40px}
-header.top{text-align:center;padding-top:6px}
-.logo{width:190px;height:auto;display:block;margin:0 auto 6px}
-h1{font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:clamp(34px,10vw,48px);line-height:1;margin:6px 0 0;letter-spacing:0;text-transform:uppercase;
- text-shadow:0 0 6px #fff,0 0 18px rgba(255,255,255,.55),0 0 34px rgba(181,242,61,.35);text-wrap:balance}
-h1{display:inline-block}h1 span{display:block;width:max-content;margin:0 auto;white-space:nowrap;line-height:.92}h1 #dn{letter-spacing:.02em}
-.script{position:relative;z-index:2;font-family:Yellowtail,cursive;color:var(--lime);font-size:clamp(56px,16vw,80px);line-height:1;margin:-.42em 0 .5em;
- text-shadow:0 0 6px var(--lime),0 0 22px rgba(181,242,61,.7);transform:rotate(-4deg)}
-.flick{animation:flick 2.4s ease-out 1}
-@keyframes flick{0%,8%,12%,20%{opacity:.25}10%,16%,24%,100%{opacity:1}}
-.meta{margin-top:0!important;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-weight:800;font-size:17px;margin:6px 0 2px}
-.meta .loc{color:var(--coral);text-shadow:0 0 10px rgba(255,93,108,.55);width:100%}
-.dress{font-family:Kalam,cursive;color:var(--dim);font-size:16px;margin:0}
-.lead{color:var(--dim);text-align:center;margin:18px auto 10px;max-width:34em;font-size:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;backdrop-filter:blur(3px)}
-.fig svg{display:block;width:100%;height:auto}
-.fig a{cursor:pointer;outline:none}
-.fig a:focus-visible circle.tb{stroke-width:4}
-.tb{transition:filter .2s}
-.fig a:hover .tb,.fig a.hit .tb{filter:brightness(1.35)}
-.legend{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.legend a{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);text-decoration:none;background:rgba(0,0,0,.35);font-weight:700;font-size:15px}
-.legend a:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid currentColor;box-shadow:0 0 10px currentColor inset,0 0 8px currentColor}
-.legend small{display:block;color:var(--dim);font-weight:500;font-size:13px}
-.find{position:sticky;top:0;z-index:5;margin:0 -18px;padding:10px 18px 6px;background:linear-gradient(#141815 75%,transparent)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tables{display:grid;gap:24px;margin-top:8px}
-.tcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;scroll-margin-top:84px;transition:border-color .2s,box-shadow .2s}
-.tcard header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.tcard h2{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:26px;line-height:1.2;color:var(--c);text-shadow:0 0 6px var(--c),0 0 18px var(--c)}
-.tcard .num{width:40px;height:40px;font-size:16px;color:var(--c)}
-.tcard .lbl{display:block;font-size:13px;color:var(--dim);font-weight:700}
-.tcard ol{margin:0;padding-left:22px;columns:2;column-gap:18px;font-size:15px;color:var(--dim)}
-.tcard li{padding:2px 0;break-inside:avoid}
-.tcard mark{background:var(--c);color:#111;border-radius:4px;padding:0 3px;font-weight:700}
-.tcard.hit{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 24px -4px var(--c)}
-@media(max-width:340px){.tcard ol{columns:1}}
-.find label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
-input[type=search],input[type=url]{width:100%;font:16px Montserrat,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink)}
-.lead p{margin:0}.lead .cta{margin-top:10px;font-weight:700;color:var(--ink)}.lead .hello{font-weight:800;font-size:19px;color:var(--ink);margin-bottom:4px;text-wrap:balance}
-.hits{margin:6px 2px 0;font-size:15px;color:var(--dim);min-height:1.5em}
-.hits a{color:var(--lime);font-weight:700}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;font-weight:700;color:var(--dim)}
-.tHead{text-align:center;margin:4px 0 14px}
-.tNum{font-weight:800;font-size:15px;letter-spacing:.04em;color:var(--dim);text-transform:uppercase}
-.tStyle{font-family:Pacifico,cursive;font-size:clamp(36px,11vw,52px);line-height:1.15;margin:2px 0 6px;color:var(--c);text-shadow:0 0 6px var(--c),0 0 24px var(--c)}
-.tHead p{margin:0;color:var(--dim)}
-.tHead p.p1{margin-top:16px}.tHead p.p2{margin-top:10px}.tHead .surp{color:#fff}
-.reveal{font-weight:800;font-size:19px;color:#fff;margin:18px 0 8px;text-shadow:0 0 10px rgba(255,255,255,.45)}
-.songs{display:grid;gap:12px;margin:16px 0}
-.song{position:relative;border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 14px 62px;background:var(--card);transition:border-color .2s,box-shadow .2s}
-.song .n{position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--c);border:2px solid var(--c);box-shadow:0 0 10px var(--c)}
-.song h3{margin:0;font-size:19px;line-height:1.25}
-.song .art{margin:2px 0 10px;color:var(--dim);font-size:15px}
-.song .row{display:flex;flex-wrap:wrap;gap:8px}
-.song.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 26px -4px var(--c)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
-.btn.yt svg{flex:none}
-.btn.pick{border-color:var(--c);color:var(--c)}
-.song.on .btn.pick{background:var(--c);color:#111}
-.chosen{border-radius:18px;padding:14px 16px;text-align:center;background:rgba(0,0,0,.55);border:1.5px dashed var(--c)}
-.chosen b{display:block;font-size:19px;color:var(--c);text-shadow:0 0 12px var(--c)}
-.chosen span{color:var(--dim);font-size:15px}
-details{margin-top:14px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.guests{columns:2;gap:16px;margin:4px 0 0;padding-left:20px;color:var(--dim);font-size:15px}
-.orgH{margin:0 0 6px;font-size:24px;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900}
-.orgList{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
-.orgList a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none}
-.orgList a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.orgList .num{color:var(--c)}
-.orgList b{display:block;font-size:16px}
-.orgList small{display:block;color:var(--dim);font-size:13px}
-.orgList small.ok{color:var(--lime);font-weight:700}
-.syncBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0}
-.syncBar .note{margin:0}
-.sync{text-align:center;font-size:14px;color:var(--dim);margin:0 0 14px}
-.song.off{opacity:.45}
-.btn.pick.done{background:var(--c);color:#111;border-color:var(--c);cursor:default}
-.dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
-.dlgBox{width:min(100%,380px);background:#141815;border:1.5px solid var(--c);border-radius:20px;padding:22px 20px 18px;text-align:center;box-shadow:0 0 40px -6px var(--c)}
-.dlgT{margin:0 0 12px;font-weight:800;font-size:20px;line-height:1.25;text-wrap:balance}
-.dlgSong b{display:block;font-size:19px;color:var(--c);text-shadow:0 0 10px var(--c)}
-.dlgSong span{display:block;color:var(--dim);font-size:15px}
-.dlgW{margin:12px 0 0;font-weight:700;color:var(--coral)}
-.dlgM{margin:8px 0 0;font-size:14px;color:var(--gold);min-height:1em}
-.dlgA{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.dlgA .btn{width:100%;font-size:16px}
-.dlgA .btn:disabled{opacity:.6}
-.songsT{margin:36px 0 -4px;font-size:18px;font-weight:800;text-align:center}
-.howBtn{text-align:center;margin:0 0 4px}
-.howBtn .btn{border-color:var(--c);color:var(--c)}
-.dlgBox.how{text-align:left;max-height:88vh;overflow:auto}
-.how #howClose{width:100%;margin-top:16px;font-size:16px}
-.how{font-size:15px;color:var(--dim)}
-.how h3{margin:0 0 8px;font-size:20px;color:var(--ink)}
-.how p{margin:0 0 8px}
-.how ol{margin:18px 0 20px;padding-left:0;list-style:none;counter-reset:k;display:grid;gap:8px}
-.how li{counter-increment:k;display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:600}
-.how li::before{content:counter(k);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--c);border:2px solid var(--c);box-shadow:0 0 8px var(--c)}
-.how .promise{margin:0;color:var(--ink);font-weight:700}
-.how .step{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
-.how .ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:2px solid var(--c);box-shadow:0 0 10px var(--c)}
-.how h4{margin:2px 0 2px;font-size:16px;color:var(--ink)}
-.how .step p{margin:0}
-.how .tie{margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
-.pickLine{margin:0;font-weight:700;color:var(--c)}
-.orgList .go{margin-left:auto;color:var(--dim);font-weight:800}
-.orgCard{background:var(--card);border:1.5px solid var(--c);border-radius:18px;padding:16px;box-shadow:0 0 24px -8px var(--c)}
-.orgCard h2{margin:0;font-family:Pacifico,cursive;font-weight:400;font-size:32px;line-height:1.2;color:var(--c);text-shadow:0 0 6px var(--c),0 0 18px var(--c)}
-.qrBig{background:#fff;color:#111;border-radius:16px;padding:14px;max-width:300px;margin:14px auto 0;text-align:center}
-.qrBig svg{width:100%;height:auto;display:block}
-.qrBig b{display:block;font-size:17px;margin-top:6px}
-.qrBig small{display:block;font-size:13px;color:#444;word-break:break-all}
-.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
-.btn.main{background:var(--c);border-color:var(--c);color:#111}
-.orgCard h3{margin:16px 0 6px;font-size:16px}
-.orgCard ol{margin:0;padding-left:22px;columns:2;column-gap:18px;font-size:15px;color:var(--dim)}
-.orgCard ul.sg{margin:0;padding-left:20px;font-size:15px;color:var(--dim)}
-.btn.orgFab{white-space:nowrap;position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));background:var(--gold);border-color:var(--gold);color:#111;box-shadow:0 6px 24px rgba(0,0,0,.6)}
-.note{font-size:13px;color:var(--dim)}
-footer{text-align:center;margin-top:28px;font-size:13px;color:var(--dim)}
-footer a.hid{color:inherit;text-decoration:none;cursor:default;-webkit-tap-highlight-color:transparent}footer a.hid:focus{outline:none}
-[hidden]{display:none!important}
-.tcard ol,ol.guests,.orgCard ol{list-style:none;padding-left:0}
-body.sub.tv header.top{margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding-top:0}
-body.sub.tv .brand{text-align:center}
-body.sub.tv .logo{order:2;width:118px;margin:0}
-body.sub.tv h1{font-size:16px;margin:0}
-body.sub.tv .script{font-size:24px;margin:-.4em 0 0}
-body.sub.tv .meta{display:none}
-body.sub .logo{width:130px}body.sub h1{font-size:26px}body.sub .script{font-size:34px;margin-bottom:.35em}body.sub .meta{font-size:14px}body.sub .dress{display:none}
-@media (prefers-reduced-motion:reduce){.flick{animation:none}*{transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{text-align:center}
+h1{display:inline-block;font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:16px;line-height:1;margin:0;text-transform:uppercase;text-shadow:0 0 6px #fff,0 0 18px rgba(255,255,255,.55)}
+h1 span{display:block;width:max-content;margin:0 auto;white-space:nowrap;line-height:.92}
+.script{position:relative;font-family:Yellowtail,cursive;color:var(--lime);font-size:24px;line-height:1;margin:-.4em 0 0;transform:rotate(-4deg);text-shadow:0 0 6px var(--lime),0 0 22px rgba(181,242,61,.7)}
+.logo{width:118px;height:auto}
+h2{font-family:'League Spartan',Montserrat,sans-serif;font-weight:900;font-size:clamp(30px,9vw,40px);line-height:1.05;margin:8px 0 10px;text-align:center;text-wrap:balance;text-shadow:0 0 8px rgba(255,255,255,.5)}
+.lead{color:var(--dim);text-align:center;margin:0 0 22px}
+.lead b{color:var(--ink)}
+.how{margin:0 0 18px}
+.how h3{margin:0 0 10px;font-size:17px;text-align:center}
+.how ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid var(--line);font-size:15px;font-weight:600}
+.how li span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:2px solid var(--lime);box-shadow:0 0 10px var(--lime)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(3px)}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input[type=text]{width:100%;font:16px Montserrat,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink)}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:0;border-radius:999px;border:0;background:var(--lime);color:#111;font:800 18px Montserrat,sans-serif;cursor:pointer;box-shadow:0 0 26px -4px var(--lime)}
+.pick:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pick[aria-disabled=true]{opacity:.6;pointer-events:none}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.note{font-size:13px;color:var(--dim);text-align:center;margin:10px 0 0}
+.status{margin:18px 0 0;text-align:center;font-weight:700;min-height:1.5em}
+.status:empty,.list:empty{display:none}
+.status.ok{color:var(--lime)}
+.list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--line);font-size:14px}
+.list .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .st{flex:none;font-weight:700;color:var(--dim)}
+.list .done{color:var(--lime)}.list .err{color:var(--coral)}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.end{min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.end .pick{max-width:360px;margin:22px auto 0;text-decoration:none}
 </style>
 </head>
 <body>
-<div id="howDlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="howT">
-  <div class="dlgBox how">
-    <h3 id="howT">Como funciona?</h3>
-    <div class="step"><span class="ico" aria-hidden="true">🤘</span><div><h4>Escolham o vosso hit</h4><p>Cada mesa tem um estilo musical e três músicas à escolha. Escolham a vossa: podem decidir democraticamente ou deixar que a pessoa mais entusiasmada da mesa tome conta disso.</p></div></div>
-    <div class="step"><span class="ico" aria-hidden="true">🎤</span><div><h4>Dois minutos de fama</h4><p>Subam ao palco e deem tudo durante dois minutos. Aceitam-se solos imaginários, coreografias duvidosas e poses de estrela. Partir instrumentos está fora do orçamento.</p></div></div>
-    <div class="step"><span class="ico" aria-hidden="true">⭐</span><div><h4>Os colegas vão avaliar</h4><p>As restantes mesas vão pontuar a vossa atuação.</p></div></div>
-    <div class="step"><span class="ico" aria-hidden="true">🏆</span><div><h4>A glória tem prémio</h4><p>A mesa com maior pontuação ganha um cartão DÁ no valor de 30€, além do direito de recordar esta vitória aos restantes colegas durante toda a noite.</p></div></div>
-    <p class="tie">Em caso de empate, o Eduardo Vieitas, a Carla Varela e a Ana Figueiredo serão o nosso júri que decidirá a mesa vencedora.</p>
-    <p class="promise">Vamos avaliar sobretudo a performance: atitude, criatividade e entrega! Por isso, deixem a vergonha na mesa e brilhem no palco!</p>
-    <button class="btn main" id="howClose">Fechar</button>
-  </div>
-</div>
-<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
-  <div class="dlgBox">
-    <p id="dlgT" class="dlgT">Tem a certeza que é esta música?</p>
-    <div id="dlgSong" class="dlgSong"></div>
-    <p class="dlgW">Não podem voltar atrás.</p>
-    <p id="dlgMsg" class="dlgM" aria-live="polite"></p>
-    <div class="dlgA"><button class="btn" id="dlgNo">Não</button><button class="btn main" id="dlgYes">Sim</button></div>
-  </div>
-</div>
-<a id="backOrg" class="btn main orgFab" href="#qr" hidden>← Voltar à organização</a>
 <div class="wrap">
-  <header class="top">
+  <header>
+    <div class="brand"><h1><span id="xm">Christmas</span><span id="dn">Dinner</span></h1><div class="script">party</div></div>
     <img class="logo" alt="IT People Innovation" src="data:image/webp;base64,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">
-    <div class="brand"><h1 id="ttl"><span id="xm">Christmas</span><span id="dn">Dinner</span></h1>
-    <div class="script flick">party</div></div>
   </header>
-
-  <!-- VISTA: MESAS -->
-  <main id="vMap">
-    <div class="lead"><p class="hello">Bem-vind@ ao Jantar de Natal da IT People!</p><p>Esta noite deixamos os projetos, os prazos e as reuniões à porta.</p><p>Entra, desfruta, celebra! A noite é nossa! Aproveita!</p><p class="cta">Digita o teu nome e encontra a tua mesa.</p></div>
-    <div class="find">
-      <label for="q" class="sr">Procura o teu nome</label>
-      <input type="search" id="q" placeholder="Pesquisa..." autocomplete="off" enterkeyhint="search">
-      <div class="hits" id="hits" aria-live="polite"></div>
-    </div>
-    <div class="tables" id="tables"></div>
-  </main>
-
-  <!-- VISTA: MESA -->
-  <main id="vTable" hidden>
-    <a class="back" href="#mesas">← Ver todas as mesas</a>
-    <div id="tBody"></div>
-  </main>
-
-  <!-- VISTA: ORGANIZAÇÃO — lista -->
-  <main id="vQr" hidden>
-    <a class="back" href="#mesas">← Sair da organização</a>
-    <div class="panel">
-      <h2 class="orgH">Organização</h2>
-      <p class="note" style="margin:0 0 10px">Escolhe uma mesa para ver os convidados, o QR code para imprimir e o ecrã tal como os convidados o veem.</p>
-      <label for="base" style="font-weight:700;font-size:15px">Link público da app</label>
-      <input type="url" id="base" inputmode="url">
-      <p class="note" style="margin:6px 0 0">Os QR codes usam este link. Depois de partilhares a app, cola aqui o link público.</p>
-    </div>
-    <div class="syncBar">
-      <p class="note" id="syncInfo" aria-live="polite"></p>
-      <button class="btn" id="refresh">Atualizar</button>
-    </div>
-    <ul class="orgList" id="orgList"></ul>
-    <p class="note" style="text-align:center;margin-top:14px"><a href="" id="sheetLink" target="_blank" rel="noopener" style="color:var(--dim)">Abrir a folha Google com as escolhas</a></p>
-  </main>
-
-  <!-- VISTA: ORGANIZAÇÃO — detalhe -->
-  <main id="vOrg" hidden>
-    <a class="back" href="#qr">← Organização</a>
-    <div id="orgBody"></div>
-  </main>
-
-  <footer>
-    <p><a href="#qr" class="hid">IT People Innovation · Christmas Dinner Party 2026</a></p>
-  </footer>
+  <div class="end">
+    <h2>Obrigado pela noite!</h2>
+    <p class="lead">O jantar já terminou. Ainda tens fotos ou vídeos da festa?<br><b>Partilha-os connosco.</b></p>
+    <a class="pick" href="fotos.html">📸 Enviar fotos</a>
+  </div>
 </div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
-/* ====== DADOS — editar aqui ======
-   guests: preencher com os nomes dos convidados de cada mesa (até 10). Vazio = mostra "Lugar 1..10". */
-/* Web app do Google Apps Script ligado à folha "Christmas Dinner 2026 – Escolhas Karaoke" */
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbzLQa2Hf_DvkFCDQ37-r97QhqGUDh5z5mA2tb4ejKp-ClIwFK-ZaGn76pKuxsGSB8wu/exec";
-const SHEET_VIEW = "https://docs.google.com/spreadsheets/d/1OEHz5kNFmjtz8HmMrAqb_qY7uAWfu6Ww0YzLIeTRr-A/edit";
-const BASE_URL = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "";
-const C = {lime:"#b5f23d", coral:"#ff5d6c", gold:"#f6c94d", ice:"#9fe8ff"};
-const TABLES = [
- {style:"Pop", c:C.coral, guests:["Gustavo Honorato", "José Correia", "Sílvia Prates", "Ana Cartaxo", "António Frazão", "João Matos", "Pedro Silva", "Ricardo Ribeiro", "Ricardo Ferreira"], songs:[
-  ["Taylor Swift", "Shake It Off", "https://www.youtube.com/watch?v=Z4A9ZZo_rAE"],["Carlão", "Assobia para o Lado", "https://www.youtube.com/watch?v=gJ-XA7L0Q2w"],["HMB", "O Amor É Assim", "https://www.youtube.com/watch?v=PfGvXrWoDa0"]]},
- {style:"Rock", c:C.lime, guests:["Mário Martins", "Alexandre Laborde", "Bruno Vaz", "Daniel Jesus Costa", "Daniel Dias Costa", "Diogo Ferreira", "Diogo Figueiredo", "Leandro Saldivia", "Luís Marques", "Ana Figueiredo"], songs:[
-  ["Imagine Dragons", "Believer", "https://www.youtube.com/watch?v=W0DM5lcj6mw"],["Xutos & Pontapés", "À Minha Maneira", "https://www.youtube.com/watch?v=2s8_a7PGyI0"],["Ornatos Violeta", "Ouvi Dizer", "https://www.youtube.com/watch?v=d_uIe7S0T4k"]]},
- {style:"Dance / Eletrónica", c:C.ice, guests:["Pedro Valério", "Joana Correia", "Joel Silva", "Abílio Matos", "Carlos Reis", "Ana Farinha", "Joana Pinto", "Marta Damas", "Alexandre Feijó", "José Marçal"], songs:[
-  ["Karetus, Sebastião Antunes & Quadrilha", "Burra", "https://www.youtube.com/watch?v=g4Ij7VMV200"],["Blaya", "Faz Gostoso", "https://www.youtube.com/watch?v=_1UP2NceBs8"],["The Black Eyed Peas", "I Gotta Feeling", "https://www.youtube.com/watch?v=ipii7KbbJLY"]]},
- {style:"Hip-Hop", c:C.gold, guests:["Ana Paula Almeida", "Nathalie Martines", "André Fernandes", "Matilde Ribeiro", "Sofia Proença", "Renan Duarte", "Afonso Silva", "André Pinto", "Ricardo Lopes"], songs:[
-  ["Macklemore & Ryan Lewis", "Can’t Hold Us", "https://www.youtube.com/watch?v=qWMNO8gq_cg"],["Boss AC", "Sexta-feira (Emprego Bom Já)", "https://www.youtube.com/watch?v=wqlurzmr5nU"],["Sam the Kid", "Poetas de Karaoke", "https://www.youtube.com/watch?v=PUNuEl7Ok6o"]]},
- {style:"Disco / Funk", c:C.coral, guests:["Rita Miranda", "Francisco Carmo", "David Gomes", "Henrique Catarino", "Angelo Huang", "Diogo Cruz", "Catarina Silva", "Alexandre Coelho", "Damião Ferreira", "Tiago Fernandes"], songs:[
-  ["Mark Ronson ft. Bruno Mars", "Uptown Funk", "https://www.youtube.com/watch?v=W8FUmkw3a4U"],["Justin Timberlake", "Can't Stop the Feeling!", "https://www.youtube.com/watch?v=0Ui-QzihJGo"],["Expensive Soul", "O Amor É Mágico", "https://www.youtube.com/watch?v=x7ttyQYBvXQ"]]},
- {style:"Reggae / Afro-pop", c:C.lime, guests:["Joel Ramos", "José Fonseca", "Tábata Carvalho", "Hugo Variz", "Patricia Henriques", "Regiane Ferreira", "Wallace Damião", "Raul Abreu", "Tatiana Soeiro", "Alexandre Vieitas"], songs:[
-  ["Bob Marley", "Is This Love", "https://www.youtube.com/watch?v=WMsHOCVewjE"],["Nelson Freitas", "Miúda Linda", "https://www.youtube.com/watch?v=cordADXcng0"],["Virgul", "Só Eu Sei", "https://www.youtube.com/watch?v=nxQ9Gz178_Y"]]},
- {style:"Urban Latino", c:C.gold, guests:["Daniel Raimundo", "Catarina Freire", "João Moreira", "Vera Costa", "Sandra Ferreira", "José Ferreira", "João Cerqueira Nunes", "Pedro Perdigão", "Tiago Fonseca", "Vasco Vaz"], songs:[
-  ["Bad Bunny", "DtMF", "https://www.youtube.com/watch?v=4X4uckVyk9o"],["J Balvin, Willy William", "Mi Gente", "https://www.youtube.com/watch?v=xlXp9OFX8QM"],["KAROL G", "Si Antes Te Hubiera Conocido", "https://www.youtube.com/watch?v=SusylI-b7yo"]]},
- {style:"Funk / Brasileira", c:C.ice, guests:["Ricardo Reis", "João Gil", "Flávio Honorato", "Odair Sousa", "Carlos Moniz", "Miguel Antunes", "Ricardo Ventura", "Joana Rebola", "Leonor Casmarrinha", "Andreia Rodrigues", "Catarina Natário"], songs:[
-  ["Michel Teló", "Ai Se Eu Te Pego", "https://www.youtube.com/watch?v=ALRxqOpMewE"],["Anitta", "Show das Poderosas", "https://www.youtube.com/watch?v=fHmW7ejUiaY"],["Ludmilla", "Cheguei", "https://www.youtube.com/watch?v=ItfZg_roZqA"]]},
- {style:"Folk / Acústico", c:C.lime, guests:["Eduardo Vieitas", "Rui Cândido", "Pedro Branco", "Célia Rocha", "Ana Cardoso", "Nuno Dias", "Paulo Tracanas", "Daniel Santos", "Gustavo Ribeiro", "Gabriel Pires"], songs:[
-  ["The Lumineers", "Ho Hey", "https://www.youtube.com/watch?v=buDHanXC65k"],["D.A.M.A ft. Buba Espinho", "Casa", "https://www.youtube.com/watch?v=3ho1pWmGpdE"],["Rui Veloso", "Anel de Rubi", "https://www.youtube.com/watch?v=g7k9DbM3jho"]]},
- {style:"Música Popular Portuguesa / Pimba", c:C.coral, guests:["Carla Varela", "Rute Santos", "António Santos", "Daniel Pereira", "Fábio Vaqueiro", "Christian Lopes", "Jhonata Bezerra", "Rafael Meco", "Artur Tareco"], songs:[
-  ["José Malhoa", "Baile de Verão", "https://www.youtube.com/watch?v=in0JrFjacTg"],["Toy", "Coração Não Tem Idade (Vou Beijar)", "https://www.youtube.com/watch?v=EYfuISiohyI"],["Chico da Tina & Lucas Maia", "Última Dança", "https://www.youtube.com/watch?v=W8r524jHx-E"]]}
-];
-/* ====== fim dos dados ====== */
-
-const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const yt = (a,t) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(a + " " + t + " karaoke");
-const store = {
-  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
-  set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
-};
-const hasNames = TABLES.some(t => t.guests.length);
-const guestsOf = t => t.guests.length ? t.guests : Array.from({length:10},(_,i)=>"Lugar " + (i+1));
-
-/* ---------- Lista de mesas ---------- */
-const norm = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const q = document.getElementById("q"), hits = document.getElementById("hits");
-function drawMap(){
-  const v = norm(q.value.trim());
-  let shown = 0, first = null;
-  document.getElementById("tables").innerHTML = TABLES.map((t,i)=>{
-    const g = guestsOf(t);
-    const matchStyle = v && norm(t.style).includes(v);
-    const m = v ? g.filter(x=>norm(x).includes(v)) : [];
-    const hit = v && (m.length || matchStyle);
-    if(v && !hit) return "";
-    shown++; if(hit && first==null) first = i+1;
-    const li = g.map(x=>{
-      if(!v || !norm(x).includes(v)) return `<li>${esc(x)}</li>`;
-      return `<li><mark>${esc(x)}</mark></li>`;
-    }).join("");
-    return `<section class="tcard${hit?" hit":""}" id="t${i+1}" style="--c:${t.c}">
-      <header><div><span class="lbl">Mesa</span><h2>${esc(t.style)}</h2></div></header>
-      <ol>${li}</ol></section>`;
-  }).join("");
-  hits.textContent = !v ? "" : shown ? (shown===1 ? "Encontrámos a tua mesa:" : shown + " mesas encontradas") : "Nenhum nome encontrado. Tenta só o primeiro nome.";
-}
-q.addEventListener("input", drawMap);
-q.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); q.blur(); } });
-
-/* ---------- Mesa ---------- */
-const ytIcon = `<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="4" fill="#ff0033"/><path d="M8 4l5 3-5 3z" fill="#fff"/></svg>`;
-function drawTable(n, msg){
-  const t = TABLES[n-1], pick = store.get("km-"+n), locked = pick!=null;
-  const body = document.getElementById("tBody");
-  body.style.setProperty("--c", t.c);
-  body.innerHTML = `
-   <div class="tHead">
-     <div class="tNum">Mesa</div>
-     <div class="tStyle">${esc(t.style)}</div>
-     <p class="p1"><b class="surp">Surpresa!</b> Hoje vamos pôr o vosso talento musical à prova numa sessão de karaoke que promete ficar na memória pelas melhores (ou pelas piores) razões.</p>
-     <p class="p2">Se têm muito, pouco ou rigorosamente nenhum talento, serão os restantes ITPeoplelianos a decidir. Mas calma: cantar bem é opcional. Dar espetáculo é obrigatório!</p>
-   </div>
-   <div class="howBtn"><button class="btn" id="howOpen">Como funciona?</button></div>
-   ${locked ? `<div class="chosen"><span>A música da vossa mesa</span><b>${esc(t.songs[pick][1])}</b><span>${esc(t.songs[pick][0])}</span></div>` : ""}
-   <h3 class="songsT">Músicas da mesa:</h3>
-   <div class="songs">
-    ${t.songs.map(([a,s,l],i)=>`
-     <article class="song${pick==i?" on":""}${locked && pick!=i?" off":""}">
-       <span class="n">${i+1}</span>
-       <h3>${esc(s)}</h3>
-       <p class="art">${esc(a)}</p>
-       <div class="row">
-         <a class="btn yt" href="${esc(l||yt(a,s))}" target="_blank" rel="noopener">${ytIcon} YouTube</a>
-         ${locked ? (pick==i ? `<span class="btn pick done">✓ Escolhida</span>` : "")
-                  : `<button class="btn pick" data-i="${i}">Escolher</button>`}
-       </div>
-     </article>`).join("")}
-   </div>
-   <p class="sync" id="sync" aria-live="polite">${msg || (locked ? "Escolha feita. Já não é possível mudar." : "Basta uma pessoa escolher. Pensem bem: depois de confirmada, a escolha não pode ser mudada.")}</p>
-`;
-  body.querySelectorAll("button.pick").forEach(b=>b.addEventListener("click",()=>askConfirm(n, +b.dataset.i)));
-  body.querySelector("#howOpen").addEventListener("click", e=>openHow(t.c, e.currentTarget));
-}
-
-/* ---------- Como funciona ---------- */
-const howDlg = document.getElementById("howDlg");
-let howBack = null;
-function openHow(c, from){ howBack = from; howDlg.style.setProperty("--c", c); howDlg.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("howClose").focus({preventScroll:true}); howDlg.querySelector(".dlgBox").scrollTop = 0; }
-function closeHow(){ howDlg.hidden = true; document.body.style.overflow = ""; if(howBack) howBack.focus(); }
-document.getElementById("howClose").addEventListener("click", closeHow);
-howDlg.addEventListener("click", e=>{ if(e.target === howDlg) closeHow(); });
-addEventListener("keydown", e=>{ if(e.key==="Escape" && !howDlg.hidden) closeHow(); });
-
-/* ---------- Confirmação ---------- */
-const dlg = document.getElementById("dlg");
-let dlgBack = null;
-function closeDlg(){ dlg.hidden = true; document.body.style.overflow = ""; if(dlgBack) dlgBack.focus(); }
-function askConfirm(n, i){
-  const t = TABLES[n-1], [a, sg] = t.songs[i];
-  dlgBack = document.activeElement;
-  dlg.style.setProperty("--c", t.c);
-  document.getElementById("dlgSong").innerHTML = `<b>${esc(sg)}</b><span>${esc(a)}</span>`;
-  document.getElementById("dlgMsg").textContent = "";
-  const yes = document.getElementById("dlgYes"), no = document.getElementById("dlgNo");
-  yes.disabled = no.disabled = false; yes.textContent = "Sim";
-  dlg.hidden = false; document.body.style.overflow = "hidden";
-  no.focus();
-  no.onclick = closeDlg;
-  yes.onclick = async ()=>{
-    yes.disabled = no.disabled = true; yes.textContent = "A enviar…";
-    if(!SHEET_URL){ store.set("km-"+n, String(i)); closeDlg(); drawTable(n, "Escolha feita ✓"); return; }
-    const r = await loadRemote();
-    if(r && r[n] && idxOf(n, r[n])>=0){
-      store.set("km-"+n, String(idxOf(n, r[n]))); closeDlg();
-      drawTable(n, "A vossa mesa já tinha escolhido esta música. A escolha está fechada."); return;
-    }
-    const res = await saveRemote(n, i);
-    if(res && res.ok){
-      store.set("km-"+n, String(i)); closeDlg();
-      drawTable(n, "Escolha enviada ✓ A organização já sabe a vossa música."); return;
-    }
-    if(res && res.locked){
-      const j = idxOf(n, res);
-      if(j>=0) store.set("km-"+n, String(j));
-      closeDlg(); drawTable(n, "A vossa mesa já tinha escolhido esta música. A escolha está fechada."); return;
-    }
-    yes.disabled = no.disabled = false; yes.textContent = "Tentar outra vez";
-    document.getElementById("dlgMsg").textContent = "Não foi possível enviar. Verifica a internet.";
-  };
-}
-dlg.addEventListener("click", e=>{ if(e.target === dlg && !document.getElementById("dlgNo").disabled) closeDlg(); });
-addEventListener("keydown", e=>{ if(e.key==="Escape" && !dlg.hidden && !document.getElementById("dlgNo").disabled) closeDlg(); });
-
-function syncTable(n){
-  if(!SHEET_URL) return;
-  loadRemote().then(r=>{
-    if(!r || location.hash !== "#mesa-"+n) return;
-    const i = idxOf(n, r[n]), cur = store.get("km-"+n);
-    if(i>=0 && String(i)!==cur){ store.set("km-"+n, String(i)); drawTable(n); }
-    else if(i<0 && cur!=null){ store.set("km-"+n, null); drawTable(n); }
-  });
-}
-
-/* ---------- Folha partilhada ---------- */
-/* Nomes: lidos do separador "Pessoas" da folha; os nomes no código são só a reserva */
-function applyPeople(list, save){
-  const g = TABLES.map(()=>[]);
-  list.forEach(p=>{
-    const n = parseInt(p && p.mesa, 10), nome = String((p && p.nome) || "").trim();
-    if(nome && n>=1 && n<=TABLES.length) g[n-1].push(nome);
-  });
-  if(!g.some(x=>x.length)) return;
-  const changed = TABLES.some((t,i)=>t.guests.join("|") !== g[i].join("|"));
-  TABLES.forEach((t,i)=>{ t.guests = g[i]; });
-  if(save) store.set("km-pessoas", JSON.stringify(list));
-  if(changed && save){
-    const h = location.hash;
-    if(!h || h==="#mesas" || h==="#croqui") drawMap();
-    const o = h.match(/^#org-(\d+)$/); if(o && +o[1]>0) drawOrg(+o[1]);
-  }
-}
-try{ const c = JSON.parse(store.get("km-pessoas") || "null"); if(Array.isArray(c)) applyPeople(c, false); }catch(e){}
-
-let remote = null, remoteErr = false, remoteAt = null;
-async function loadRemote(){
-  if(!SHEET_URL) return null;
-  try{
-    const r = await fetch(SHEET_URL + (SHEET_URL.includes("?") ? "&" : "?") + "t=" + Date.now());
-    const j = await r.json();
-    const m = {};
-    (j.escolhas || []).forEach(e=>{ if(e && e.musica) m[+e.mesa] = e; });
-    remote = m; remoteErr = false; remoteAt = new Date();
-    if(Array.isArray(j.pessoas) && j.pessoas.length) applyPeople(j.pessoas, true);
-  }catch(e){ remoteErr = true; }
-  return remote;
-}
-async function saveRemote(n, i){
-  if(!SHEET_URL) return true;
-  const t = TABLES[n-1], sg = i==null ? ["",""] : t.songs[i];
-  try{
-    const r = await fetch(SHEET_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify({mesa:n, estilo:t.style, musica:sg[1], cantor:sg[0]})});
-    return await r.json();
-  }catch(e){ return null; }
-}
-const idxOf = (n, e) => e ? TABLES[n-1].songs.findIndex(x=>x[1]===e.musica) : -1;
-function pickText(n){
-  if(!SHEET_URL) return "Ligação à folha ainda não configurada";
-  if(!remote) return remoteErr ? "Sem ligação à folha" : "A carregar…";
-  const e = remote[n];
-  return e ? "Música escolhida: " + e.musica + " – " + e.cantor : "Música escolhida: por escolher";
-}
-
-/* ---------- Organização ---------- */
-const baseIn = document.getElementById("base");
-function baseUrl(){return (baseIn.value.trim() || BASE_URL).split("#")[0]}
-function qrSvg(text){
-  if(typeof qrcode!=="function") return `<p style="padding:30px 6px;font-size:14px">Não foi possível gerar o QR code (sem ligação à internet).</p>`;
-  const qr = qrcode(0,"M"); qr.addData(text); qr.make();
-  return qr.createSvgTag({cellSize:4, margin:2, scalable:true});
-}
-function drawQr(){
-  const info = document.getElementById("syncInfo");
-  const done = remote ? Object.keys(remote).length : 0;
-  info.textContent = !SHEET_URL ? "As escolhas ainda não estão ligadas à folha Google."
-    : remoteErr ? "Não foi possível ler a folha. Tenta Atualizar."
-    : remote ? `${done} de ${TABLES.length} mesas já escolheram · atualizado às ${remoteAt.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})}`
-    : "A carregar escolhas…";
-  document.getElementById("orgList").innerHTML =
-    `<li><a href="#org-0" style="--c:#fff"><span class="num">★</span><span><b>Entrada</b><small>QR da lista de mesas</small></span><span class="go">›</span></a></li>` +
-    TABLES.map((t,i)=>`<li><a href="#org-${i+1}" style="--c:${t.c}"><span class="num">${i+1}</span><span><b>Mesa ${esc(t.style)}</b><small class="${remote && remote[i+1] ? "ok" : ""}">${esc(pickText(i+1))}</small></span><span class="go">›</span></a></li>`).join("");
-}
-let fromOrg = -1;
-function drawOrg(n){
-  const isEntry = n===0, t = TABLES[n-1];
-  const url = baseUrl() + (isEntry ? "#mesas" : "#mesa-"+n);
-  const c = isEntry ? "#b5f23d" : t.c;
-  const title = isEntry ? "Entrada" : t.style;
-  fromOrg = n;
-  const body = document.getElementById("orgBody");
-  body.innerHTML = `<section class="orgCard" style="--c:${c}">
-    <span class="lbl" style="font-size:13px;color:var(--dim);font-weight:700">${isEntry ? "QR da entrada" : "Mesa " + n}</span>
-    <h2>${esc(title)}</h2>
-    <div class="qrBig">${qrSvg(url)}<b>${isEntry ? "Encontra a tua mesa" : "Mesa " + esc(t.style)}</b><small>${esc(url)}</small></div>
-    <div class="acts">
-      <a class="btn main" href="${isEntry ? "#mesas" : "#mesa-"+n}">Ver ecrã dos convidados</a>
-      <button class="btn" id="cp">Copiar link</button>
-    </div>
-    <p class="note" style="text-align:center;margin:4px 0 0">Para imprimir: captura de ecrã do QR, ou abre o link no computador e imprime.</p>
-    ${isEntry ? `<h3>Mostra</h3><p class="note" style="margin:0">A lista das 10 mesas com os nomes e a pesquisa. Não revela o karaoke.</p>` : `
-    <h3>Música escolhida</h3>
-    <p class="pickLine" id="orgPick">${esc(pickText(n).replace("Música escolhida: ",""))}</p>
-    <h3>Convidados (${guestsOf(t).length})</h3>
-    <ol>${guestsOf(t).map(g=>`<li>${esc(g)}</li>`).join("")}</ol>
-    <h3>Músicas</h3>
-    <ul class="sg">${t.songs.map(([a,x])=>`<li>${esc(a)} – ${esc(x)}</li>`).join("")}</ul>`}
-  </section>`;
-  body.querySelector("#cp").addEventListener("click", async e=>{
-    try{await navigator.clipboard.writeText(url); e.target.textContent="Copiado ✓"}catch(err){e.target.textContent="Copia: " + url}
-  });
-}
-baseIn.value = store.get("km-base") || BASE_URL;
-baseIn.addEventListener("input",()=>store.set("km-base",baseIn.value.trim()||null));
-
-/* ---------- Rotas ---------- */
-function route(){
-  const h = location.hash.slice(1), m = h.match(/^mesa-(\d+)$/), n = m ? +m[1] : 0;
-  const o = h.match(/^org-(\d+)$/), on = o ? +o[1] : -1;
-  const isT = n>=1 && n<=TABLES.length, isQ = h==="qr", isO = on>=0 && on<=TABLES.length;
-  const isM = !isT && !isQ && !isO;
-  document.getElementById("vMap").hidden = !isM;
-  document.getElementById("vTable").hidden = !isT;
-  document.getElementById("vQr").hidden = !isQ;
-  document.getElementById("vOrg").hidden = !isO;
-  document.body.classList.toggle("sub", !isM);
-  document.body.classList.toggle("tv", isT);
-  const bo = document.getElementById("backOrg");
-  if(isT){ drawTable(n); syncTable(n); } else if(isQ){ fromOrg=-1; drawQr(); refreshOrg(); } else if(isO){ drawOrg(on); refreshOrg(); } else drawMap();
-  const showBack = (isT && fromOrg===n) || (isM && fromOrg===0);
-  bo.hidden = !showBack; if(showBack) bo.href = "#org-" + fromOrg;
-  fitTitle();
-  window.scrollTo(0,0);
-}
-addEventListener("hashchange", route);
-function refreshOrg(){
-  if(!SHEET_URL) return;
-  loadRemote().then(()=>{
-    if(location.hash === "#qr") drawQr();
-    const m = location.hash.match(/^#org-(\d+)$/), el = document.getElementById("orgPick");
-    if(m && el && +m[1] > 0) el.textContent = pickText(+m[1]).replace("Música escolhida: ","");
-  });
-}
-document.getElementById("refresh").addEventListener("click", refreshOrg);
-document.getElementById("sheetLink").href = SHEET_VIEW;
-loadRemote();
-setInterval(()=>{ if(location.hash === "#qr" || /^#org-/.test(location.hash)) refreshOrg(); }, 20000);
-/* DINNER com a mesma largura que CHRISTMAS */
-function fitTitle(){
-  const xm=document.getElementById("xm"), dn=document.getElementById("dn");
-  dn.style.fontSize="";
-  const r = xm.getBoundingClientRect().width / dn.getBoundingClientRect().width;
-  if(isFinite(r) && r>0) dn.style.fontSize = (parseFloat(getComputedStyle(dn).fontSize)*r).toFixed(2)+"px";
-}
-addEventListener("resize", fitTitle);
-try{ document.fonts.ready.then(fitTitle); document.fonts.addEventListener("loadingdone", fitTitle); }catch(e){}
-route();
+const xm=document.getElementById("xm"), dn=document.getElementById("dn");
+function fit(){ dn.style.fontSize=""; const r=xm.getBoundingClientRect().width/dn.getBoundingClientRect().width; if(isFinite(r)&&r>0) dn.style.fontSize=(parseFloat(getComputedStyle(dn).fontSize)*r).toFixed(2)+"px"; }
+fit(); try{ document.fonts.ready.then(fit); }catch(e){}
 }
 </script>
 </body>
